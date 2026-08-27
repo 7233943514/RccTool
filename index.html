@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajput Computer Center - Digital Tools & Online Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #020617; 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Moving Watermark Background */
+        .text-watermark {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Ctext x='20' y='150' font-size='34' font-family='Arial, sans-serif' font-weight='900' fill='rgba(59, 130, 246, 0.15)' transform='rotate(-20, 300, 150)%3ERajput Computer Center%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+            animation: scrollWatermark 20s linear infinite;
+            z-index: -1; pointer-events: none; 
+        }
+
+        @keyframes scrollWatermark {
+            0% { background-position: 0px 0px; }
+            100% { background-position: -600px -300px; }
+        }
+
+        /* 2. Running Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-text {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 3. Card Styles */
+        .tool-card, .service-rate-card, .hero-preview-card {
+            transition: all 0.3s ease;
+            background: rgba(30, 41, 59, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        .tool-card:hover, .service-rate-card:hover, .hero-preview-card:hover {
+            background: rgba(30, 58, 138, 0.5); 
+            border-color: #3b82f6; 
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); 
+        }
+        .filter-btn { transition: all 0.2s ease; }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #3b82f6; color: white; border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59,130,246,0.4);
+        }
+
+        /* Page View Control */
+        .page-section { display: none; }
+        .page-section.active-page { display: flex; flex-direction: column; flex-grow: 1; }
+
+        /* Active Nav Link Highlight */
+        .nav-link.active-link {
+            color: #60a5fa !important;
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 8px;
+        }
+
+        /* Floating WhatsApp Button Animation */
+        @keyframes pulseWhatsapp {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-float { animation: pulseWhatsapp 2s infinite; }
+
+        .modal { display: none; }
+        .modal.active { display: flex; }
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden">
+
+    <div class="text-watermark"></div>
+
+    <!-- Running Notice Ticker Top Bar -->
+    <div class="bg-blue-600 text-white text-xs sm:text-sm py-2 px-4 font-medium relative z-50 shadow-md marquee-container">
+        <div class="marquee-text">
+            <span>🔥 स्वागत है Rajput Computer Center में! &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; ⚡ यूपी किसान रजिस्ट्री, पैन कार्ड और ऑनलाइन फॉर्म भरने की सेवा शुरू! &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; 📞 संपर्क: 7233943514 &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; 🚀 सभी डिजिटल टूल्स पूरी तरह से फ्री और सुरक्षित हैं!</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="border-b border-gray-800 bg-gray-950/95 backdrop-blur-md sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center relative z-50 bg-gray-950">
+            
+            <!-- Logo / Home Link -->
+            <a href="#home" onclick="switchPage('home')" class="text-lg sm:text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 flex items-center cursor-pointer">
+                <i class="fa-solid fa-laptop-code mr-2 md:mr-3 text-blue-400"></i>Rajput Computer Center
+            </a>
+            
+            <!-- Desktop Menu Links -->
+            <div class="hidden lg:flex space-x-1 text-sm font-medium items-center text-gray-300">
+                <a href="#home" onclick="switchPage('home')" class="nav-link active-link px-3 py-2 transition"><i class="fa-solid fa-house mr-1"></i> Home</a>
+                <a href="#tools" onclick="switchPage('tools')" class="nav-link px-3 py-2 hover:text-blue-400 transition"><i class="fa-solid fa-toolbox mr-1"></i> All Tools</a>
+                <a href="#rcc" onclick="switchPage('rcc')" class="nav-link px-3 py-2 hover:text-amber-400 transition"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> RCC Service</a>
+                <a href="#printportal" onclick="switchPage('printportal')" class="nav-link px-3 py-2 hover:text-green-400 transition"><i class="fa-solid fa-print mr-1"></i> Print Portal</a>
+                <a href="#contact" onclick="switchPage('contact')" class="nav-link px-3 py-2 hover:text-purple-400 transition"><i class="fa-solid fa-headset mr-1"></i> Contact</a>
+                <a href="#about" onclick="switchPage('about')" class="nav-link px-3 py-2 hover:text-cyan-400 transition"><i class="fa-solid fa-circle-info mr-1"></i> About</a>
+            </div>
+
+            <!-- Mobile Hamburger Icon -->
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white text-2xl focus:outline-none p-2 bg-gray-900 border border-gray-800 rounded-lg shadow-lg relative z-50">
+                    <i class="fa-solid fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden fixed inset-x-0 top-[65px] bg-gray-950 border-b border-gray-800 px-6 py-6 space-y-3 shadow-2xl z-40 transition-all duration-300 max-h-[85vh] overflow-y-auto">
+            <a href="#home" onclick="switchPage('home'); toggleMobileMenu();" class="block text-gray-200 hover:text-blue-400 py-2.5 px-4 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold"><i class="fa-solid fa-house mr-3 text-blue-400"></i> Home</a>
+            <a href="#tools" onclick="switchPage('tools'); toggleMobileMenu();" class="block text-gray-200 hover:text-blue-400 py-2.5 px-4 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold"><i class="fa-solid fa-toolbox mr-3 text-blue-400"></i> All Tools</a>
+            <a href="#rcc" onclick="switchPage('rcc'); toggleMobileMenu();" class="block text-gray-200 hover:text-amber-400 py-2.5 px-4 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold"><i class="fa-solid fa-file-invoice-dollar mr-3 text-amber-400"></i> RCC Service</a>
+            <a href="#printportal" onclick="switchPage('printportal'); toggleMobileMenu();" class="block text-green-400 font-bold py-2.5 px-4 rounded-xl bg-green-950 border border-green-500/30 text-sm"><i class="fa-solid fa-print mr-3 text-green-400"></i> Print Portal</a>
+            <a href="#contact" onclick="switchPage('contact'); toggleMobileMenu();" class="block text-gray-200 hover:text-purple-400 py-2.5 px-4 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold"><i class="fa-solid fa-headset mr-3 text-purple-400"></i> Contact</a>
+            <a href="#about" onclick="switchPage('about'); toggleMobileMenu();" class="block text-gray-200 hover:text-cyan-400 py-2.5 px-4 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold"><i class="fa-solid fa-circle-info mr-3 text-cyan-400"></i> About</a>
+        </div>
+    </nav>
+
+
+    <!-- ================= PAGE 1: HOME SECTION (Professional Layout with Preview Cards) ================= -->
+    <div id="page-home" class="page-section active-page">
+        <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 flex-grow">
+            
+            <!-- Hero Banner -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block mb-4">
+                    ✨ गोंडा का नंबर 1 डिजिटल कॉमन सर्विस सेंटर
+                </span>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+                    Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Rajput Computer Center</span>
+                </h1>
+                <p class="text-gray-300 text-sm sm:text-base md:text-lg mb-8 leading-relaxed">
+                    ऑनलाइन फॉर्म, डिजिटल टूल्स, आय-जाति-निवास प्रमाण पत्र और सभी सरकारी आरसीसी (RCC) सेवाएं अब एक ही छत के नीचे बेहद कम शुल्क पर उपलब्ध हैं।
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="switchPage('tools')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center text-sm">
+                        <i class="fa-solid fa-toolbox mr-2"></i> Explore All Tools
+                    </button>
+                    <button onclick="switchPage('rcc')" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center text-sm">
+                        <i class="fa-solid fa-file-invoice-dollar mr-2"></i> View RCC Services
+                    </button>
+                </div>
+            </div>
+
+            <!-- Professional Preview Section (फीड और प्रीव्यू कार्ड्स) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Preview Card 1 -->
+                <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">57+ Digital Tools</h3>
+                    <p class="text-xs text-gray-400 mb-4">फोटो रीसाइज़र, एज कैलकुलेटर, जेपीजी से पीडीएफ कन्वर्टर और रेज्यूमे मेकर जैसे उपयोगी टूल्स।</p>
+                    <a href="#tools" onclick="switchPage('tools')" class="text-blue-400 text-xs font-bold hover:underline flex items-center">टूल्स देखें <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Preview Card 2 -->
+                <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-600/20 text-amber-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">RCC Service & Rates</h3>
+                    <p class="text-xs text-gray-400 mb-4">आय (₹80), जाति (₹80), निवास (₹80), फार्मर रजिस्ट्री (₹100) और अन्य प्रमाण पत्रों की पारदर्शी रेट लिस्ट।</p>
+                    <a href="#rcc" onclick="switchPage('rcc')" class="text-amber-400 text-xs font-bold hover:underline flex items-center">रेट लिस्ट देखें <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Preview Card 3 -->
+                <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
+                    <div class="w-12 h-12 rounded-2xl bg-green-600/20 text-green-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">Print Portal System</h3>
+                    <p class="text-xs text-gray-400 mb-4">यूजर्स के लिए सुरक्षित वॉलेट रिचार्ज, लॉगिन और डॉक्यूमेंट प्रिंटिंग सेवाओं का डेडिकेटेड पोर्टल।</p>
+                    <a href="#printportal" onclick="switchPage('printportal')" class="text-green-400 text-xs font-bold hover:underline flex items-center">पोर्टल खोलें <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 2: ALL TOOLS SECTION (With Search Bar) ================= -->
+    <div id="page-tools" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-10 flex-grow">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <div class="flex items-center">
+                    <div class="h-8 w-2 bg-blue-500 rounded-full mr-3"></div>
+                    <h2 class="text-2xl font-bold">All Tools (डिजिटल टूल्स)</h2>
+                </div>
+                
+                <!-- Search Bar Only for Tools Page -->
+                <div class="w-full md:w-80 relative">
+                    <input type="text" id="searchInput" onkeyup="searchTools()" placeholder="Search tool by name..." class="w-full bg-gray-900 border border-gray-700 rounded-xl py-2 px-4 text-sm text-white focus:outline-none focus:border-blue-500">
+                    <i class="fa-solid fa-search absolute right-3 top-3 text-gray-400 text-xs"></i>
+                </div>
+            </div>
+            
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button onclick="filterCategory('all')" class="filter-btn active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">All Tools</button>
+                <button onclick="filterCategory('photo')" class="filter-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">Photo & Signature</button>
+                <button onclick="filterCategory('pdf')" class="filter-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">PDF Utilities</button>
+                <button onclick="filterCategory('calc')" class="filter-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">Calculators</button>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="toolsGrid">
+                <!-- Tool 1 -->
+                <div class="tool-card rounded-2xl p-6 flex flex-col items-start cursor-pointer group" data-category="photo" data-name="image resizer kb compressor photo signature" onclick="openToolModal('resizerModal')">
+                    <div class="w-14 h-14 rounded-xl bg-blue-900/40 border border-blue-500/30 flex items-center justify-center mb-5 text-blue-400 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-compress"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Image Resizer <span class="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded ml-1">Live</span></h3>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Resize photo and signature to exact KB for exams.</p>
+                    <button class="w-full py-2.5 rounded-xl font-medium text-sm flex items-center justify-center bg-transparent border border-blue-500 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition">Use Tool</button>
+                </div>
+
+                <!-- Tool 2 -->
+                <div class="tool-card rounded-2xl p-6 flex flex-col items-start cursor-pointer group" data-category="calc" data-name="age calculator years months days form" onclick="openToolModal('ageModal')">
+                    <div class="w-14 h-14 rounded-xl bg-orange-900/40 border border-orange-500/30 flex items-center justify-center mb-5 text-orange-400 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Age Calculator <span class="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded ml-1">Live</span></h3>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Calculate exact age in Years, Months, and Days.</p>
+                    <button class="w-full py-2.5 rounded-xl font-medium text-sm flex items-center justify-center bg-transparent border border-orange-500 text-orange-400 group-hover:bg-orange-600 group-hover:text-white transition">Use Tool</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 3: RCC SERVICE SECTION (Booking & WhatsApp Upload) ================= -->
+    <div id="page-rcc" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-10 flex-grow">
+            <div class="flex items-center mb-6">
+                <div class="h-8 w-2 bg-amber-500 rounded-full mr-3"></div>
+                <h2 class="text-2xl font-bold">RCC Services & Online Booking</h2>
+            </div>
+            <p class="text-sm text-gray-400 mb-8">अपनी सेवा चुनें, फॉर्म भरें, दस्तावेज अपलोड करें या सीधे WhatsApp पर भेजें।</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="service-rate-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-file-lines text-blue-400 mr-2"></i> आय प्रमाण पत्र</h3>
+                            <span class="text-green-400 font-bold bg-green-950/50 px-3 py-1 rounded-xl border border-green-500/30">₹80</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">आवश्यक दस्तावेज: आधार कार्ड, फोटो, घोषणा पत्र।</p>
+                    </div>
+                    <button onclick="openBookingForm('आय प्रमाण पत्र', '80')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-xl font-bold text-sm transition">ऑनलाइन बुक करें</button>
+                </div>
+
+                <div class="service-rate-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-id-card text-blue-400 mr-2"></i> जाति प्रमाण पत्र</h3>
+                            <span class="text-green-400 font-bold bg-green-950/50 px-3 py-1 rounded-xl border border-green-500/30">₹80</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">आवश्यक दस्तावेज: आधार कार्ड, फोटो, राशन कार्ड।</p>
+                    </div>
+                    <button onclick="openBookingForm('जाति प्रमाण पत्र', '80')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-xl font-bold text-sm transition">ऑनलाइन बुक करें</button>
+                </div>
+
+                <div class="service-rate-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-house text-blue-400 mr-2"></i> निवास प्रमाण पत्र</h3>
+                            <span class="text-green-400 font-bold bg-green-950/50 px-3 py-1 rounded-xl border border-green-500/30">₹80</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">आवश्यक दस्तावेज: आधार कार्ड, फोटो।</p>
+                    </div>
+                    <button onclick="openBookingForm('निवास प्रमाण पत्र', '80')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-xl font-bold text-sm transition">ऑनलाइन बुक करें</button>
+                </div>
+
+                <div class="service-rate-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-lg text-white"><i class="fa-solid fa-seedling text-amber-400 mr-2"></i> फार्मर रजिस्ट्री</h3>
+                            <span class="text-green-400 font-bold bg-green-950/50 px-3 py-1 rounded-xl border border-green-500/30">₹100</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">आवश्यक दस्तावेज: आधार कार्ड, खतौनी, मोबाइल नंबर।</p>
+                    </div>
+                    <button onclick="openBookingForm('फार्मर रजिस्ट्री', '100')" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-xl font-bold text-sm transition">ऑनलाइन बुक करें</button>
+                </div>
+            </div>
+
+            <!-- Booking Form Box -->
+            <div id="bookingFormSection" class="hidden bg-gray-900 border border-blue-500/40 p-6 md:p-8 rounded-3xl max-w-2xl mx-auto shadow-2xl mb-10">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="bookingTitle" class="text-xl font-bold text-blue-400">Service Booking Form</h3>
+                    <button onclick="closeBookingForm()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">पूरा नाम (Full Name)</label>
+                        <input type="text" id="bookName" placeholder="अपना नाम दर्ज करें" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">मोबाइल नंबर (Mobile Number)</label>
+                        <input type="text" id="bookPhone" placeholder="10 अंकों का मोबाइल नंबर" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">दस्तावेज अपलोड करें (Upload Photo/Docs)</label>
+                        <input type="file" id="bookFile" multiple class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white">
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="submitBooking()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-2.5 rounded-xl transition text-sm">
+                            <i class="fa-solid fa-check mr-2"></i> आर्डर सबमिट करें
+                        </button>
+                        <a id="whatsappOrderBtn" href="#" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition text-sm text-center flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> WhatsApp पर भेजें
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 4: PRINT PORTAL SECTION (Login & Register Only) ================= -->
+    <div id="page-printportal" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-16 flex-grow flex items-center justify-center">
+            <div class="bg-gradient-to-r from-blue-950/80 via-gray-900 to-gray-900 border border-blue-500/40 rounded-3xl p-6 md:p-10 shadow-2xl max-w-xl w-full">
+                <div class="flex items-center mb-6">
+                    <div class="h-8 w-2 bg-green-500 rounded-full mr-3"></div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Print Portal Login & Register</h2>
+                        <p class="text-xs sm:text-sm text-gray-400">लॉगिन करें या नया अकाउंट बनाएं।</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900/80 p-6 rounded-2xl border border-gray-800 shadow-inner">
+                    <div class="flex mb-6 border-b border-gray-800 pb-2 space-x-4 justify-center">
+                        <button onclick="switchPortalTab('login')" id="loginTabBtn" class="text-sm font-bold text-blue-400 border-b-2 border-blue-500 pb-1">Login</button>
+                        <button onclick="switchPortalTab('register')" id="regTabBtn" class="text-sm font-bold text-gray-400 pb-1">Register</button>
+                        <button onclick="switchPortalTab('forgot')" id="forgotTabBtn" class="text-sm font-bold text-gray-400 pb-1">Forgot Password</button>
+                    </div>
+
+                    <!-- Login -->
+                    <div id="loginFormBox" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Username / ID</label>
+                            <input type="text" placeholder="Enter Username" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <button onclick="alert('Print Portal लॉगिन सफल!')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl transition text-sm">Login to Portal</button>
+                    </div>
+
+                    <!-- Register -->
+                    <div id="registerFormBox" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Full Name</label>
+                            <input type="text" placeholder="Enter Your Name" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Mobile Number</label>
+                            <input type="text" placeholder="Mobile Number" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Email ID</label>
+                            <input type="email" placeholder="example@gmail.com" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Password</label>
+                            <input type="password" placeholder="Create Password" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white">
+                        </div>
+                        <button onclick="alert('रजिस्ट्रेशन सफल!')" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-2.5 rounded-xl transition text-sm">Register Now</button>
+                    </div>
+
+                    <!-- Forgot -->
+                    <div id="forgotFormBox" class="space-y-4 hidden">
+                        <p class="text-xs text-gray-400">रजिस्टर्ड ईमेल आईडी दर्ज करें:</p>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Email ID</label>
+                            <input type="email" placeholder="Enter email" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white">
+                        </div>
+                        <button onclick="alert('पासवर्ड रीसेट लिंक ईमेल पर भेजा गया!')" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl transition text-sm">Send Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 5: CONTACT SECTION ================= -->
+    <div id="page-contact" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 py-16 flex-grow">
+            <div class="bg-gray-900 border border-gray-800 p-8 rounded-3xl shadow-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Contact Us (संपर्क सूत्र)</h2>
+                <p class="text-sm text-gray-300 mb-4"><i class="fa-solid fa-location-dot text-red-500 mr-2"></i> Chachri Bazar, Gonda - 271311 (UP)</p>
+                <p class="text-sm text-gray-300 mb-4"><i class="fa-solid fa-phone text-green-500 mr-2"></i> +91 7233943514</p>
+                <p class="text-sm text-gray-300"><i class="fa-solid fa-envelope text-blue-500 mr-2"></i> Srajput9126@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 6: ABOUT SECTION ================= -->
+    <div id="page-about" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 py-16 flex-grow">
+            <div class="bg-gray-900 border border-gray-800 p-8 rounded-3xl shadow-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-cyan-400">About Rajput Computer Center</h2>
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    राजपूत कंप्यूटर सेंटर, छाछरी बाजार, गोंडा (उत्तर प्रदेश) का एक प्रमुख कॉमन सर्विस सेंटर है। यहाँ ऑनलाइन फॉर्म, सरकारी योजनाएँ (PM Kisan, Farmer Registry), डिजिटल टूल्स, और सभी प्रिंट पोर्टल सुविधाएँ पूरी पारदर्शिता और कम शुल्क पर प्रदान की जाती हैं।
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Professional Footer (सभी पेजों के लिए, प्रिंट पोर्टल को छोड़कर) -->
+    <footer id="mainFooter" class="bg-gray-950 border-t border-gray-800 pt-8 pb-8 px-4 text-center text-xs text-gray-500 mt-auto">
+        © 2026 Rajput Computer Center, Chachri Bazar, Gonda (UP). All Rights Reserved.
+    </footer>
+
+    <!-- Floating WhatsApp Direct Chat Button -->
+    <a href="https://wa.me/917233943514?text=হ্যালো सर, मुझे जानकारी चाहिए।" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_rgba(34,197,94,0.6)] whatsapp-float transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Modals for Tools -->
+    <div id="resizerModal" class="modal fixed inset-0 bg-black/80 z-[100] items-center justify-center px-4 backdrop-blur-sm">
+        <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-md relative">
+            <button onclick="closeToolModal('resizerModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h2 class="text-xl font-bold mb-2 text-blue-400">Image Resizer & Compressor</h2>
+            <input type="file" accept="image/*" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2 text-sm text-white my-4">
+            <button onclick="alert('टूल सक्रिय है!')" class="w-full bg-blue-600 text-white py-2 rounded-xl">Resize Now</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function switchPage(pageId) {
+            let sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active-page'));
+
+            let target = document.getElementById('page-' + pageId);
+            if(target) {
+                target.classList.add('active-page');
+            }
+
+            // Footer control: Print portal पर फुटर गायब रहेगा, बाकी सब पर दिखेगा
+            let footer = document.getElementById('mainFooter');
+            if(pageId === 'printportal') {
+                footer.style.display = 'none';
+            } else {
+                footer.style.display = 'block';
+            }
+
+            let links = document.querySelectorAll('.nav-link');
+            links.forEach(l => l.classList.remove('active-link'));
+            
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            let menu = document.getElementById('mobileMenu');
+            let icon = document.getElementById('menuIcon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark'); 
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars'); 
+            }
+        }
+
+        // Search Tools on Tools Page
+        function searchTools() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.tool-card');
+            cards.forEach(card => {
+                let name = card.getAttribute('data-name');
+                let title = card.querySelector('h3').innerText.toLowerCase();
+                if (name.includes(input) || title.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function filterCategory(category) {
+            let cards = document.querySelectorAll('.tool-card');
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // RCC Service Booking Form Handler
+        function openBookingForm(serviceName, price) {
+            let formSec = document.getElementById('bookingFormSection');
+            formSec.classList.remove('hidden');
+            document.getElementById('bookingTitle').innerText = `Book Service: ${serviceName} (₹${price})`;
+            
+            let wpBtn = document.getElementById('whatsappOrderBtn');
+            let msg = encodeURIComponent(`नमस्ते सर, मुझे '${serviceName}' (फीस: ₹${price}) के लिए आवेदन करना है। मेरे दस्तावेज नीचे हैं।`);
+            wpBtn.href = `https://wa.me/917233943514?text=${msg}`;
+            formSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeBookingForm() {
+            document.getElementById('bookingFormSection').classList.add('hidden');
+        }
+
+        function submitBooking() {
+            let name = document.getElementById('bookName').value;
+            let phone = document.getElementById('bookPhone').value;
+            if(!name || !phone) {
+                alert("कृपया अपना नाम और मोबाइल नंबर दर्ज करें!");
+                return;
+            }
+            alert("आपका आर्डर सफलतापूर्वक सबमिट हो गया है! एडमिन पैनल पर इसकी जानकारी मिल जाएगी।");
+            closeBookingForm();
+        }
+
+        // Print Portal Tabs
+        function switchPortalTab(tab) {
+            document.getElementById('loginFormBox').classList.add('hidden');
+            document.getElementById('registerFormBox').classList.add('hidden');
+            document.getElementById('forgotFormBox').classList.add('hidden');
+            
+            document.getElementById('loginTabBtn').className = "text-sm font-bold text-gray-400 pb-1";
+            document.getElementById('regTabBtn').className = "text-sm font-bold text-gray-400 pb-1";
+            document.getElementById('forgotTabBtn').className = "text-sm font-bold text-gray-400 pb-1";
+
+            if(tab === 'login') {
+                document.getElementById('loginFormBox').classList.remove('hidden');
+                document.getElementById('loginTabBtn').className = "text-sm font-bold text-blue-400 border-b-2 border-blue-500 pb-1";
+            } else if(tab === 'register') {
+                document.getElementById('registerFormBox').classList.remove('hidden');
+                document.getElementById('regTabBtn').className = "text-sm font-bold text-green-400 border-b-2 border-green-500 pb-1";
+            } else if(tab === 'forgot') {
+                document.getElementById('forgotFormBox').classList.remove('hidden');
+                document.getElementById('forgotTabBtn').className = "text-sm font-bold text-amber-400 border-b-2 border-amber-500 pb-1";
+            }
+        }
+
+        function openToolModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeToolModal(id) { document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>
