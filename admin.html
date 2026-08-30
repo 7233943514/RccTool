@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Admin Panel - Rajput Computer Center</title>
+    <title>Rajput Computer Center - Secure Admin Panel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -26,7 +26,7 @@
 </head>
 <body class="font-sans min-h-screen flex flex-col justify-between">
 
-    <!-- Running Notice Ticker Top Bar -->
+    <!-- Top Running Notice Bar -->
     <div class="bg-blue-600 text-white text-xs sm:text-sm py-2 px-4 font-medium relative z-50 shadow-md marquee-container no-print">
         <div class="marquee-text" id="liveMarqueeText">
             <span>🔥 स्वागत है Rajput Computer Center में! &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; ⚡ यूपी किसान रजिस्ट्री, पैन कार्ड और ऑनलाइन फॉर्म भरने की सेवा शुरू! &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; 📞 संपर्क: 7233943514</span>
@@ -51,7 +51,7 @@
     <!-- Main Container -->
     <div class="max-w-7xl mx-auto px-4 py-8 w-full flex-grow flex items-center justify-center">
         
-        <!-- 1. LOGIN SECTION -->
+        <!-- 1. LOGIN SECTION (Only Password) -->
         <div id="loginSection" class="max-w-md w-full login-box p-8 rounded-2xl shadow-2xl no-print">
             <div class="text-center mb-6">
                 <div class="inline-block bg-blue-500/20 text-blue-400 p-3 rounded-full text-2xl mb-2 border border-blue-500/30">
@@ -63,9 +63,9 @@
             
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs text-gray-300 mb-1">Admin Password</label>
+                    <label class="block text-xs text-gray-300 mb-1">Admin Password (सिर्फ पासवर्ड दर्ज करें)</label>
                     <div class="relative">
-                        <input type="password" id="adminPass" placeholder="पासवर्ड दर्ज करें..." class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-blue-500 font-mono tracking-widest pr-10">
+                        <input type="password" id="adminPass" placeholder="पासवर्ड डालें..." class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-blue-500 font-mono tracking-widest pr-10">
                         <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-3.5 text-gray-400 hover:text-white text-sm">
                             <i id="eyeIcon" class="fa-solid fa-eye"></i>
                         </button>
@@ -93,27 +93,24 @@
                 <p class="text-gray-400 text-sm">Paytm UPI ID Linked: <span class="text-green-400 font-mono">7233943514@pthdfc</span></p>
             </div>
 
-            <!-- Box 1: Main Website Notice Control -->
+            <!-- Marquee Control 1 -->
             <div class="max-w-4xl mx-auto mb-6 dashboard-box p-6 rounded-3xl border border-blue-500/40">
                 <h3 class="text-sm font-bold text-blue-400 mb-2"><i class="fa-solid fa-bullhorn mr-2"></i> 1. Main Website Marquee (होम पेज हेडर)</h3>
-                <p class="text-xs text-gray-400 mb-3">मुख्य वेबसाइट पर चलने वाला नोटिस यहाँ से बदलें:</p>
                 <div class="flex gap-2">
                     <input type="text" id="marqueeInput" placeholder="मुख्य नोटिस यहाँ लिखें..." class="flex-grow bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                     <button onclick="updateWebsiteMarquee()" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition">Update Main</button>
                 </div>
             </div>
 
-            <!-- Box 2: Print Portal Login Notice Control (NEW) -->
+            <!-- Marquee Control 2 -->
             <div class="max-w-4xl mx-auto mb-8 dashboard-box p-6 rounded-3xl border border-green-500/40">
                 <h3 class="text-sm font-bold text-green-400 mb-2"><i class="fa-solid fa-print mr-2"></i> 2. Print Portal Login Marquee (प्रिंट पोर्टल लॉगिन हेडर)</h3>
-                <p class="text-xs text-gray-400 mb-3">प्रिंट पोर्टल के लॉगिन पेज पर दिखने वाली एक्टिव सर्विसेज का नोटिस यहाँ बदलें:</p>
                 <div class="flex gap-2">
-                    <input type="text" id="printPortalMarqueeInput" placeholder="प्रिंट पोर्टल की नई सर्विस यहाँ लिखें (जैसे: Instant PAN & Voter Link Active)..." class="flex-grow bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    <input type="text" id="printPortalMarqueeInput" placeholder="प्रिंट पोर्टल की नई सर्विस यहाँ लिखें..." class="flex-grow bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                     <button onclick="updatePrintPortalMarquee()" class="bg-green-600 hover:bg-green-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition">Update Portal</button>
                 </div>
             </div>
 
-            <!-- Two Main Sections Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div onclick="showSection('rccBookings')" class="dashboard-box p-8 rounded-3xl cursor-pointer hover:border-amber-500 transition group border border-gray-800">
                     <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
@@ -129,37 +126,31 @@
                         <i class="fa-solid fa-users-gear"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">2. Print Portal Section</h3>
-                    <p class="text-xs text-gray-400 mb-4">रिटेलर्स लिस्ट, वॉलेट बैलेंस, Paytm UTR वेरीफिकेशन और फिक्स रिचार्ज (₹50 से ₹500)।</p>
+                    <p class="text-xs text-gray-400 mb-4">रिटेलर्स लिस्ट, वॉलेट बैलेंस और फिक्स रिचार्ज (₹50 से ₹500)।</p>
                     <span class="text-green-400 text-xs font-bold flex items-center">मैनेज करें <i class="fa-solid fa-arrow-right ml-2"></i></span>
                 </div>
             </div>
         </div>
 
-        <!-- 3. SECTION A: RCC CUSTOMER BOOKINGS -->
+        <!-- 3. RCC BOOKINGS TABLE -->
         <div id="section-rccBookings" class="admin-section w-full">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-amber-400"><i class="fa-solid fa-file-invoice mr-2"></i> RCC Customer Service Applications</h1>
-                    <p class="text-xs text-gray-400 mt-1">ग्राहकों द्वारा भरे गए फॉर्म और यूटीआर डिटेल्स।</p>
-                </div>
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-amber-400">RCC Customer Service Applications</h1>
                 <div class="flex space-x-2">
-                    <button onclick="showAdminHome()" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition">Home</button>
-                    <button onclick="loadOrders()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center shadow-lg">
-                        <i class="fa-solid fa-rotate mr-2"></i> Refresh
-                    </button>
+                    <button onclick="showAdminHome()" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-2 rounded-xl text-xs font-bold">Home</button>
+                    <button onclick="loadOrders()" class="bg-amber-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Refresh</button>
                 </div>
             </div>
-
             <div class="dashboard-box rounded-2xl overflow-x-auto shadow-xl">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-gray-800 text-xs text-gray-400 bg-gray-900/50">
                             <th class="p-4">Date / Time</th>
-                            <th class="p-4">Service Name</th>
+                            <th class="p-4">Service</th>
                             <th class="p-4">Customer Name</th>
-                            <th class="p-4">Mobile (WhatsApp)</th>
+                            <th class="p-4">Mobile</th>
                             <th class="p-4">UTR ID</th>
-                            <th class="p-4 text-center">Action / View Form</th>
+                            <th class="p-4 text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody id="ordersTableBody" class="text-sm divide-y divide-gray-800"></tbody>
@@ -167,26 +158,22 @@
             </div>
         </div>
 
-        <!-- 4. SECTION B: RETAILERS & PRINT PORTAL MANAGEMENT -->
+        <!-- 4. RETAILERS MANAGER -->
         <div id="section-retailerManager" class="admin-section w-full">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-green-400"><i class="fa-solid fa-users-gear mr-2"></i> Print Portal Retailer Management</h1>
-                    <p class="text-xs text-gray-400 mt-1">Paytm UPI: <code class="text-blue-400">7233943514@pthdfc</code> | फिक्स रिचार्ज विकल्प (₹50 से ₹500)</p>
-                </div>
-                <button onclick="showAdminHome()" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition">Home</button>
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-green-400">Print Portal Retailer Management</h1>
+                <button onclick="showAdminHome()" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-2 rounded-xl text-xs font-bold">Home</button>
             </div>
-
             <div class="dashboard-box rounded-2xl overflow-x-auto shadow-xl p-4">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-gray-800 text-xs text-gray-400 bg-gray-900/50">
-                            <th class="p-3">Retailer Name</th>
-                            <th class="p-3">Mobile No</th>
-                            <th class="p-3">Email ID</th>
-                            <th class="p-3">Wallet Balance</th>
-                            <th class="p-3 text-center">Quick Recharge Options (₹50 - ₹500)</th>
-                            <th class="p-3 text-center">Actions</th>
+                            <th class="p-3">Name</th>
+                            <th class="p-3">Mobile</th>
+                            <th class="p-3">Email</th>
+                            <th class="p-3">Wallet</th>
+                            <th class="p-3 text-center">Recharge Options (₹50 - ₹500)</th>
+                            <th class="p-3 text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody id="adminRetailersTableBody" class="text-sm divide-y divide-gray-800"></tbody>
@@ -198,84 +185,34 @@
 
     <!-- CHANGE PASSWORD MODAL -->
     <div id="changePassModal" class="fixed inset-0 bg-black/80 z-[110] hidden items-center justify-center p-4 backdrop-blur-sm">
-        <div class="modal-box rounded-2xl p-6 sm:p-8 w-full max-w-md relative shadow-2xl border border-gray-700">
+        <div class="modal-box rounded-2xl p-6 w-full max-w-md relative shadow-2xl border border-gray-700">
             <button onclick="closeChangePassModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="text-lg font-bold text-blue-400 mb-4"><i class="fa-solid fa-lock mr-2"></i> Change Admin Password</h3>
+            <h3 class="text-lg font-bold text-blue-400 mb-4">Change Admin Password</h3>
             <div class="space-y-3">
-                <div>
-                    <label class="block text-xs text-gray-300 mb-1">Old Password</label>
-                    <input type="password" id="oldPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-blue-500 font-mono" placeholder="पुराना पासवर्ड डालें">
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-300 mb-1">New Password</label>
-                    <input type="password" id="newPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-blue-500 font-mono" placeholder="नया पासवर्ड डालें">
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-300 mb-1">Confirm New Password</label>
-                    <input type="password" id="confirmPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-blue-500 font-mono" placeholder="नया पासवर्ड दोबारा डालें">
-                </div>
-                <button onclick="submitNewPassword()" class="w-full py-2.5 rounded-xl font-bold bg-green-600 hover:bg-green-500 text-white transition text-sm shadow-lg mt-2">
-                    Update Password
-                </button>
+                <input type="password" id="oldPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" placeholder="पुराना पासवर्ड">
+                <input type="password" id="newPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" placeholder="नया पासवर्ड">
+                <input type="password" id="confirmPass" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" placeholder="नया पासवर्ड (दोबारा)">
+                <button onclick="submitNewPassword()" class="w-full py-2.5 rounded-xl font-bold bg-green-600 text-white text-sm">Update Password</button>
                 <p id="passMsg" class="text-xs text-center font-bold mt-2"></p>
             </div>
         </div>
     </div>
 
-    <!-- FORM VIEW MODAL -->
+    <!-- VIEW FORM MODAL -->
     <div id="formModal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
-        <div class="modal-box rounded-2xl p-6 sm:p-8 w-full max-w-2xl relative shadow-2xl border border-gray-700 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeFormModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white no-print text-xl"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div class="text-center border-b border-gray-700 pb-4 mb-6">
-                <h2 class="text-xl font-extrabold text-blue-400">RAJPUT COMPUTER CENTER</h2>
-                <p class="text-xs text-gray-400">Chachri Bazar, Gonda (UP) | Helpline: 7233943514</p>
-                <div class="mt-3 inline-block bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/30" id="modalServiceName">Service Name</div>
+        <div class="modal-box rounded-2xl p-6 w-full max-w-2xl relative shadow-2xl border border-gray-700">
+            <button onclick="closeFormModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="text-xl font-extrabold text-blue-400 mb-4" id="modalServiceName">Service</h2>
+            <div class="space-y-3 text-sm bg-gray-950 p-4 rounded-xl border border-gray-800">
+                <p><strong>Name:</strong> <span id="modalName"></span></p>
+                <p><strong>Mobile:</strong> <span id="modalMobile"></span></p>
+                <p><strong>Details:</strong> <span id="modalDetails"></span></p>
+                <p><strong>UTR ID:</strong> <span id="modalTxn"></span></p>
+                <p><strong>Price:</strong> <span id="modalPrice"></span></p>
             </div>
-
-            <div class="space-y-4 text-sm bg-gray-950/60 p-6 rounded-xl border border-gray-800">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <span class="text-xs text-gray-400 block">Customer Full Name:</span>
-                        <strong id="modalName" class="text-white text-base"></strong>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-400 block">WhatsApp Mobile No:</span>
-                        <strong id="modalMobile" class="text-blue-400 font-mono text-base"></strong>
-                    </div>
-                </div>
-                
-                <div class="border-t border-gray-800 pt-3">
-                    <span class="text-xs text-gray-400 block mb-1">Required Details / Instructions:</span>
-                    <div id="modalDetails" class="bg-gray-900 p-3 rounded-lg text-gray-200 font-mono text-xs whitespace-pre-wrap border border-gray-800"></div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-gray-800 pt-3">
-                    <div>
-                        <span class="text-xs text-gray-400 block">Transaction UTR ID:</span>
-                        <strong id="modalTxn" class="text-yellow-400 font-mono"></strong>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-400 block">Amount Paid:</span>
-                        <strong id="modalPrice" class="text-white"></strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 flex space-x-4 no-print">
-                <button onclick="window.print()" class="flex-grow py-3 rounded-xl font-bold bg-blue-600 hover:bg-blue-500 text-white text-sm transition shadow-lg flex items-center justify-center">
-                    <i class="fa-solid fa-print mr-2"></i> Print / Save as PDF
-                </button>
-                <button onclick="closeFormModal()" class="px-6 py-3 rounded-xl font-bold bg-gray-800 hover:bg-gray-700 text-white text-sm transition">
-                    Close
-                </button>
-            </div>
+            <button onclick="window.print()" class="mt-4 w-full py-2.5 bg-blue-600 text-white rounded-xl font-bold">Print / PDF</button>
         </div>
     </div>
-
-    <footer class="bg-gray-950 border-t border-gray-800 py-4 text-center text-xs text-gray-500 no-print">
-        RCC Admin Security Panel — Satish Rajput
-    </footer>
 
     <script>
         let allOrdersData = [];
@@ -285,18 +222,16 @@
             let eyeIcon = document.getElementById('eyeIcon');
             if (passInput.type === "password") {
                 passInput.type = "text";
-                eyeIcon.classList.remove("fa-eye");
-                eyeIcon.classList.add("fa-eye-slash");
+                eyeIcon.className = "fa-solid fa-eye-slash";
             } else {
                 passInput.type = "password";
-                eyeIcon.classList.remove("fa-eye-slash");
-                eyeIcon.classList.add("fa-eye");
+                eyeIcon.className = "fa-solid fa-eye";
             }
         }
 
         function loginAdmin() {
             let password = document.getElementById('adminPass').value;
-            fetch('http://localhost:3000/api/admin-login', {
+            fetch('/api/admin-login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ password: password })
@@ -368,7 +303,7 @@
 
         function updateWebsiteMarquee() {
             let text = document.getElementById('marqueeInput').value.trim();
-            if(!text) { alert("कृपया नोटिस में कुछ लिखें!"); return; }
+            if(!text) { alert("कृपया नोटिस लिखें!"); return; }
             localStorage.setItem('rcc_live_notice', text);
             loadPublicMarquee();
             alert("✅ मुख्य वेबसाइट का नोटिस अपडेट हो गया है!");
@@ -376,9 +311,9 @@
 
         function updatePrintPortalMarquee() {
             let text = document.getElementById('printPortalMarqueeInput').value.trim();
-            if(!text) { alert("कृपया प्रिंट पोर्टल नोटिस में कुछ लिखें!"); return; }
+            if(!text) { alert("कृपया प्रिंट पोर्टल नोटिस लिखें!"); return; }
             localStorage.setItem('rcc_portal_notice', text);
-            alert("✅ प्रिंट पोर्टल लॉगिन पेज का नोटिस सफलतापूर्वक अपडेट कर दिया गया है!");
+            alert("✅ प्रिंट पोर्टल लॉगिन पेज का नोटिस अपडेट हो गया है!");
         }
 
         function loadPublicMarquee() {
@@ -411,7 +346,7 @@
                 return;
             }
 
-            fetch('http://localhost:3000/api/change-password', {
+            fetch('/api/change-password', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ oldPass, newPass })
@@ -429,13 +364,13 @@
         }
 
         function loadOrders() {
-            fetch('http://localhost:3000/api/get-orders')
+            fetch('/api/get-orders')
             .then(res => res.json())
             .then(orders => {
                 let tbody = document.getElementById('ordersTableBody');
                 tbody.innerHTML = '';
                 if(orders.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-500">अभी तक कोई नया फॉर्म सबमिट नहीं हुआ है।</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-500">कोई फॉर्म नहीं मिला।</td></tr>`;
                     return;
                 }
                 orders.reverse().forEach((order, index) => {
@@ -443,22 +378,17 @@
                     tr.className = "hover:bg-gray-800/40 transition";
                     tr.innerHTML = `
                         <td class="p-4 text-xs text-gray-400">${order.orderDate || 'N/A'}</td>
-                        <td class="p-4"><span class="bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full text-xs font-bold border border-amber-500/30">${order.service}</span></td>
+                        <td class="p-4">${order.service}</td>
                         <td class="p-4 font-bold text-white">${order.customerName}</td>
                         <td class="p-4 text-blue-400 font-mono">${order.customerMobile}</td>
                         <td class="p-4 font-mono text-yellow-400">${order.transactionId}</td>
                         <td class="p-4 text-center">
-                            <button onclick="viewApplicationForm(${index})" class="bg-blue-600/30 hover:bg-blue-600 border border-blue-500 text-blue-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition">
-                                <i class="fa-solid fa-eye mr-1"></i> View Form
-                            </button>
+                            <button onclick="viewApplicationForm(${index})" class="bg-blue-600 px-3 py-1.5 rounded-lg text-xs text-white font-bold">View</button>
                         </td>
                     `;
                     tbody.appendChild(tr);
                 });
                 allOrdersData = orders;
-            })
-            .catch(() => {
-                document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-400">❌ सर्वर से डेटा लोड नहीं हो पाया।</td></tr>`;
             });
         }
 
@@ -467,10 +397,9 @@
             document.getElementById('modalServiceName').innerText = order.service + " (₹" + order.price + ")";
             document.getElementById('modalName').innerText = order.customerName;
             document.getElementById('modalMobile').innerText = order.customerMobile;
-            document.getElementById('modalDetails').innerText = order.extraDetails || 'कोई अतिरिक्त जानकारी नहीं।';
+            document.getElementById('modalDetails').innerText = order.extraDetails || 'N/A';
             document.getElementById('modalTxn').innerText = order.transactionId;
             document.getElementById('modalPrice').innerText = "₹" + order.price;
-
             document.getElementById('formModal').classList.remove('hidden');
             document.getElementById('formModal').classList.add('flex');
         }
@@ -484,32 +413,29 @@
             let users = JSON.parse(localStorage.getItem('rcc_portal_users')) || [];
             let tbody = document.getElementById('adminRetailersTableBody');
             tbody.innerHTML = '';
-
             if(users.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-500">कोई भी रिटेलर रजिस्टर्ड नहीं है।</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-500">कोई रिटेलर नहीं है।</td></tr>`;
                 return;
             }
-
             users.forEach((u, idx) => {
                 let tr = document.createElement('tr');
-                tr.className = "hover:bg-gray-800/40 transition";
                 tr.innerHTML = `
                     <td class="p-3 font-bold text-white">${u.name}</td>
-                    <td class="p-3 text-blue-400 font-mono">${u.phone}</td>
+                    <td class="p-3 text-blue-400">${u.phone}</td>
                     <td class="p-3 text-gray-300 text-xs">${u.email}</td>
                     <td class="p-3 font-extrabold text-green-400">₹${u.wallet || 0}</td>
                     <td class="p-3 text-center">
-                        <div class="flex flex-wrap gap-1 justify-center">
-                            <button onclick="modifyWallet(${idx}, 50)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹50</button>
-                            <button onclick="modifyWallet(${idx}, 100)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹100</button>
-                            <button onclick="modifyWallet(${idx}, 150)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹150</button>
-                            <button onclick="modifyWallet(${idx}, 200)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹200</button>
-                            <button onclick="modifyWallet(${idx}, 300)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹300</button>
-                            <button onclick="modifyWallet(${idx}, 500)" class="bg-green-600/30 hover:bg-green-600 text-green-300 hover:text-white px-2 py-1 rounded text-[11px] font-bold">+₹500</button>
+                        <div class="flex gap-1 justify-center flex-wrap">
+                            <button onclick="modifyWallet(${idx}, 50)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹50</button>
+                            <button onclick="modifyWallet(${idx}, 100)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹100</button>
+                            <button onclick="modifyWallet(${idx}, 150)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹150</button>
+                            <button onclick="modifyWallet(${idx}, 200)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹200</button>
+                            <button onclick="modifyWallet(${idx}, 300)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹300</button>
+                            <button onclick="modifyWallet(${idx}, 500)" class="bg-green-600 px-2 py-1 rounded text-xs text-white">+₹500</button>
                         </div>
                     </td>
                     <td class="p-3 text-center">
-                        <button onclick="deleteRetailer(${idx})" class="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white px-2.5 py-1 rounded text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="deleteRetailer(${idx})" class="bg-red-600 px-2.5 py-1 rounded text-xs text-white"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -526,7 +452,7 @@
         }
 
         function deleteRetailer(index) {
-            if(confirm("क्या आप इस रिटेलर को डिलीट करना चाहते हैं?")) {
+            if(confirm("डिलीट करना चाहते हैं?")) {
                 let users = JSON.parse(localStorage.getItem('rcc_portal_users')) || [];
                 users.splice(index, 1);
                 localStorage.setItem('rcc_portal_users', JSON.stringify(users));

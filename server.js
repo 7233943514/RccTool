@@ -25,7 +25,7 @@ function saveAdminPassword(newPass) {
 
 app.use(express.static(__dirname));
 
-// 1. एडमिन लॉगिन एपीआई
+// 1. एडमिन लॉगिन (सिर्फ पासवर्ड)
 app.post('/api/admin-login', (req, res) => {
     const { password } = req.body;
     const currentPass = getAdminPassword();
@@ -36,7 +36,7 @@ app.post('/api/admin-login', (req, res) => {
     }
 });
 
-// 2. पासवर्ड बदलने की एपीआई
+// 2. पासवर्ड बदलना
 app.post('/api/change-password', (req, res) => {
     const { oldPass, newPass } = req.body;
     const currentPass = getAdminPassword();
@@ -49,7 +49,7 @@ app.post('/api/change-password', (req, res) => {
     res.json({ success: true, message: "पासवर्ड सफलतापूर्वक बदल दिया गया है!" });
 });
 
-// 3. ग्राहक के RCC आर्डर सेव करने की एपीआई
+// 3. RCC आर्डर सेव करना
 app.post('/api/order', (req, res) => {
     const newOrder = req.body;
     newOrder.orderDate = new Date().toLocaleString();
@@ -62,7 +62,7 @@ app.post('/api/order', (req, res) => {
     res.json({ message: "सफलतापूर्वक सेव हो गया!" });
 });
 
-// 4. आर्डर फेच करने की एपीआई
+// 4. आर्डर देखना
 app.get('/api/get-orders', (req, res) => {
     if (fs.existsSync('database.json')) {
         res.json(JSON.parse(fs.readFileSync('database.json')));
@@ -73,5 +73,5 @@ app.get('/api/get-orders', (req, res) => {
 
 app.listen(3000, () => {
     console.log("🚀 सर्वर पोर्ट 3000 पर चालू है!");
-    console.log("👉 एडमिन पैनल लिंक: http://localhost:3000/admin.html");
+    console.log("👉 नया एडमिन पैनल लिंक: http://localhost:3000/rcc-admin.html");
 });
