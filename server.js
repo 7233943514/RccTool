@@ -25,6 +25,7 @@ function saveAdminPassword(newPass) {
 
 app.use(express.static(__dirname));
 
+// 1. एडमिन लॉगिन एपीआई
 app.post('/api/admin-login', (req, res) => {
     const { password } = req.body;
     const currentPass = getAdminPassword();
@@ -35,6 +36,7 @@ app.post('/api/admin-login', (req, res) => {
     }
 });
 
+// 2. पासवर्ड बदलने की एपीआई
 app.post('/api/change-password', (req, res) => {
     const { oldPass, newPass } = req.body;
     const currentPass = getAdminPassword();
@@ -47,6 +49,7 @@ app.post('/api/change-password', (req, res) => {
     res.json({ success: true, message: "पासवर्ड सफलतापूर्वक बदल दिया गया है!" });
 });
 
+// 3. ग्राहक के RCC आर्डर सेव करने की एपीआई
 app.post('/api/order', (req, res) => {
     const newOrder = req.body;
     newOrder.orderDate = new Date().toLocaleString();
@@ -59,6 +62,7 @@ app.post('/api/order', (req, res) => {
     res.json({ message: "सफलतापूर्वक सेव हो गया!" });
 });
 
+// 4. आर्डर फेच करने की एपीआई
 app.get('/api/get-orders', (req, res) => {
     if (fs.existsSync('database.json')) {
         res.json(JSON.parse(fs.readFileSync('database.json')));
