@@ -22,16 +22,20 @@
         /* 1. Moving Watermark Background */
         .text-watermark {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Ctext x='20' y='150' font-size='34' font-family='Arial, sans-serif' font-weight='900' fill='rgba(59, 130, 246, 0.15)' transform='rotate(-20, 300, 150)%3ERajput Computer Center%3C/text%3E%3C/svg%3E");
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='250'%3E%3Ctext x='30' y='130' font-size='28' font-family='Arial, sans-serif' font-weight='900' fill='rgba(59, 130, 246, 0.12)' transform='rotate(-25, 250, 125)'%3ERajput Computer Center%3C/text%3E%3C/svg%3E");
             background-repeat: repeat;
-            animation: scrollWatermark 20s linear infinite;
-            z-index: -1; pointer-events: none; 
+            animation: scrollWatermark 25s linear infinite;
+            z-index: 0; 
+            pointer-events: none; 
         }
 
         @keyframes scrollWatermark {
-            0% { background-position: 0px 0px; }
-            100% { background-position: -600px -300px; }
+            0% { background-position: 0 0; }
+            100% { background-position: -500px -250px; }
         }
 
         /* 2. Running Marquee Animation */
@@ -52,15 +56,15 @@
         /* 3. Card Styles */
         .tool-card, .service-rate-card, .hero-preview-card {
             transition: all 0.3s ease;
-            background: rgba(30, 41, 59, 0.7); 
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.75); 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
         }
         .tool-card:hover, .service-rate-card:hover, .hero-preview-card:hover {
-            background: rgba(30, 58, 138, 0.5); 
+            background: rgba(30, 58, 138, 0.4); 
             border-color: #3b82f6; 
             transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); 
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25); 
         }
         .filter-btn { transition: all 0.2s ease; }
         .filter-btn.active, .filter-btn:hover {
@@ -69,7 +73,7 @@
         }
 
         /* Page View Control */
-        .page-section { display: none; }
+        .page-section { display: none; position: relative; z-index: 10; }
         .page-section.active-page { display: flex; flex-direction: column; flex-grow: 1; }
 
         /* Active Nav Link Highlight */
@@ -91,8 +95,9 @@
         .modal.active { display: flex; }
     </style>
 </head>
-<body class="font-sans overflow-x-hidden">
+<body class="font-sans overflow-x-hidden min-h-screen flex flex-col justify-between">
 
+    <!-- Moving Watermark -->
     <div class="text-watermark"></div>
 
     <!-- Running Notice Ticker Top Bar -->
@@ -122,7 +127,7 @@
             </div>
 
             <!-- Mobile Hamburger Icon -->
-            <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-3 lg:hidden">
                 <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white text-2xl focus:outline-none p-2 bg-gray-900 border border-gray-800 rounded-lg shadow-lg relative z-50">
                     <i class="fa-solid fa-bars" id="menuIcon"></i>
                 </button>
@@ -140,8 +145,7 @@
         </div>
     </nav>
 
-
-    <!-- ================= PAGE 1: HOME SECTION (Professional Layout with Preview Cards) ================= -->
+    <!-- ================= PAGE 1: HOME SECTION ================= -->
     <div id="page-home" class="page-section active-page">
         <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 flex-grow">
             
@@ -166,9 +170,8 @@
                 </div>
             </div>
 
-            <!-- Professional Preview Section (फीड और प्रीव्यू कार्ड्स) -->
+            <!-- Professional Preview Section -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <!-- Preview Card 1 -->
                 <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
                     <div class="w-12 h-12 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-toolbox"></i>
@@ -178,7 +181,6 @@
                     <a href="#tools" onclick="switchPage('tools')" class="text-blue-400 text-xs font-bold hover:underline flex items-center">टूल्स देखें <i class="fa-solid fa-arrow-right ml-1"></i></a>
                 </div>
 
-                <!-- Preview Card 2 -->
                 <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
                     <div class="w-12 h-12 rounded-2xl bg-amber-600/20 text-amber-400 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -188,7 +190,6 @@
                     <a href="#rcc" onclick="switchPage('rcc')" class="text-amber-400 text-xs font-bold hover:underline flex items-center">रेट लिस्ट देखें <i class="fa-solid fa-arrow-right ml-1"></i></a>
                 </div>
 
-                <!-- Preview Card 3 -->
                 <div class="hero-preview-card p-6 rounded-3xl border border-gray-800">
                     <div class="w-12 h-12 rounded-2xl bg-green-600/20 text-green-400 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-print"></i>
@@ -202,8 +203,7 @@
         </div>
     </div>
 
-
-    <!-- ================= PAGE 2: ALL TOOLS SECTION (With Search Bar) ================= -->
+    <!-- ================= PAGE 2: ALL TOOLS SECTION ================= -->
     <div id="page-tools" class="page-section">
         <div class="max-w-7xl mx-auto px-4 py-10 flex-grow">
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
@@ -211,15 +211,12 @@
                     <div class="h-8 w-2 bg-blue-500 rounded-full mr-3"></div>
                     <h2 class="text-2xl font-bold">All Tools (डिजिटल टूल्स)</h2>
                 </div>
-                
-                <!-- Search Bar Only for Tools Page -->
                 <div class="w-full md:w-80 relative">
                     <input type="text" id="searchInput" onkeyup="searchTools()" placeholder="Search tool by name..." class="w-full bg-gray-900 border border-gray-700 rounded-xl py-2 px-4 text-sm text-white focus:outline-none focus:border-blue-500">
                     <i class="fa-solid fa-search absolute right-3 top-3 text-gray-400 text-xs"></i>
                 </div>
             </div>
             
-            <!-- Category Filter Tabs -->
             <div class="flex flex-wrap gap-2 mb-8">
                 <button onclick="filterCategory('all')" class="filter-btn active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">All Tools</button>
                 <button onclick="filterCategory('photo')" class="filter-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">Photo & Signature</button>
@@ -227,9 +224,7 @@
                 <button onclick="filterCategory('calc')" class="filter-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-900 border border-gray-700 text-gray-300">Calculators</button>
             </div>
 
-            <!-- Tools Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="toolsGrid">
-                <!-- Tool 1 -->
                 <div class="tool-card rounded-2xl p-6 flex flex-col items-start cursor-pointer group" data-category="photo" data-name="image resizer kb compressor photo signature" onclick="openToolModal('resizerModal')">
                     <div class="w-14 h-14 rounded-xl bg-blue-900/40 border border-blue-500/30 flex items-center justify-center mb-5 text-blue-400 text-2xl group-hover:scale-110 transition">
                         <i class="fa-solid fa-compress"></i>
@@ -239,7 +234,6 @@
                     <button class="w-full py-2.5 rounded-xl font-medium text-sm flex items-center justify-center bg-transparent border border-blue-500 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition">Use Tool</button>
                 </div>
 
-                <!-- Tool 2 -->
                 <div class="tool-card rounded-2xl p-6 flex flex-col items-start cursor-pointer group" data-category="calc" data-name="age calculator years months days form" onclick="openToolModal('ageModal')">
                     <div class="w-14 h-14 rounded-xl bg-orange-900/40 border border-orange-500/30 flex items-center justify-center mb-5 text-orange-400 text-2xl group-hover:scale-110 transition">
                         <i class="fa-solid fa-calculator"></i>
@@ -252,8 +246,7 @@
         </div>
     </div>
 
-
-    <!-- ================= PAGE 3: RCC SERVICE SECTION (Booking & WhatsApp Upload) ================= -->
+    <!-- ================= PAGE 3: RCC SERVICE SECTION ================= -->
     <div id="page-rcc" class="page-section">
         <div class="max-w-7xl mx-auto px-4 py-10 flex-grow">
             <div class="flex items-center mb-6">
@@ -342,8 +335,7 @@
         </div>
     </div>
 
-
-    <!-- ================= PAGE 4: PRINT PORTAL SECTION (Login & Register Only) ================= -->
+    <!-- ================= PAGE 4: PRINT PORTAL SECTION ================= -->
     <div id="page-printportal" class="page-section">
         <div class="max-w-7xl mx-auto px-4 py-16 flex-grow flex items-center justify-center">
             <div class="bg-gradient-to-r from-blue-950/80 via-gray-900 to-gray-900 border border-blue-500/40 rounded-3xl p-6 md:p-10 shadow-2xl max-w-xl w-full">
@@ -410,7 +402,6 @@
         </div>
     </div>
 
-
     <!-- ================= PAGE 5: CONTACT SECTION ================= -->
     <div id="page-contact" class="page-section">
         <div class="max-w-4xl mx-auto px-4 py-16 flex-grow">
@@ -422,7 +413,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- ================= PAGE 6: ABOUT SECTION ================= -->
     <div id="page-about" class="page-section">
@@ -436,14 +426,96 @@
         </div>
     </div>
 
+    <!-- ================= PAGE 7: ADMIN LOGIN PANEL ================= -->
+    <div id="page-admin" class="page-section">
+        <div class="max-w-md mx-auto px-4 py-16 flex-grow flex items-center justify-center w-full">
+            <div class="bg-gray-900/90 border border-red-500/40 rounded-3xl p-8 shadow-2xl w-full backdrop-blur-md">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-red-600/20 text-red-400 border border-red-500/30 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-3">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Admin Control Panel</h2>
+                    <p class="text-xs text-gray-400">केवल अधिकृत व्यवस्थापक के लिए</p>
+                </div>
 
-    <!-- Professional Footer (सभी पेजों के लिए, प्रिंट पोर्टल को छोड़कर) -->
-    <footer id="mainFooter" class="bg-gray-950 border-t border-gray-800 pt-8 pb-8 px-4 text-center text-xs text-gray-500 mt-auto">
-        © 2026 Rajput Computer Center, Chachri Bazar, Gonda (UP). All Rights Reserved.
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Admin Username</label>
+                        <input type="text" id="adminUser" placeholder="admin" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Security Password</label>
+                        <input type="password" id="adminPass" placeholder="••••••••" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                    </div>
+                    <button onclick="handleAdminLogin()" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl transition text-sm flex items-center justify-center">
+                        <i class="fa-solid fa-lock-open mr-2"></i> Access Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODERN FOOTER WITH SOCIAL LINKS ================= -->
+    <footer id="mainFooter" class="bg-gray-950/95 border-t border-gray-800 text-gray-400 text-sm mt-auto relative z-30">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Col 1: Center Info -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-3 flex items-center">
+                    <i class="fa-solid fa-laptop-code text-blue-400 mr-2"></i> Rajput Computer Center
+                </h3>
+                <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                    छाछरी बाजार, गोंडा (UP)। सरकारी योजनाओं, ऑनलाइन फॉर्म, फ़ोटो/पीडीएफ टूल्स एवं ऑनलाइन आरसीसी सेवाओं का भरोसेमंद केंद्र।
+                </p>
+                <p class="text-xs text-gray-300"><strong>Call/WhatsApp:</strong> +91 7233943514</p>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div>
+                <h4 class="text-white font-semibold mb-3 text-sm">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#home" onclick="switchPage('home')" class="hover:text-blue-400 transition">Home Page</a></li>
+                    <li><a href="#tools" onclick="switchPage('tools')" class="hover:text-blue-400 transition">Online Digital Tools</a></li>
+                    <li><a href="#rcc" onclick="switchPage('rcc')" class="hover:text-amber-400 transition">RCC Services & Price List</a></li>
+                    <li><a href="#printportal" onclick="switchPage('printportal')" class="hover:text-green-400 transition">Print Portal System</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Social Media Links -->
+            <div>
+                <h4 class="text-white font-semibold mb-3 text-sm">Follow & Connect</h4>
+                <p class="text-xs text-gray-400 mb-4">नवीनतम अपडेट और योजनाओं की जानकारी के लिए हमारे सोशल मीडिया से जुड़ें:</p>
+                <div class="flex space-x-3 text-lg">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/917233943514" target="_blank" class="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-green-400 hover:bg-green-600 hover:text-white transition">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com" target="_blank" class="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-red-500 hover:bg-red-600 hover:text-white transition">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-pink-500 hover:bg-pink-600 hover:text-white transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://facebook.com" target="_blank" class="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:text-white transition">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <!-- Telegram -->
+                    <a href="https://telegram.org" target="_blank" class="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-sky-400 hover:bg-sky-500 hover:text-white transition">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-900 py-4 px-4 text-center text-xs text-gray-500">
+            © 2026 Rajput Computer Center, Chachri Bazar, Gonda (UP). All Rights Reserved.
+        </div>
     </footer>
 
     <!-- Floating WhatsApp Direct Chat Button -->
-    <a href="https://wa.me/917233943514?text=হ্যালো सर, मुझे जानकारी चाहिए।" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_rgba(34,197,94,0.6)] whatsapp-float transition">
+    <a href="https://wa.me/917233943514?text=नमस्ते सर, मुझे जानकारी चाहिए।" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_rgba(34,197,94,0.6)] whatsapp-float transition">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -468,18 +540,46 @@
                 target.classList.add('active-page');
             }
 
-            // Footer control: Print portal पर फुटर गायब रहेगा, बाकी सब पर दिखेगा
+            // Footer control: Print portal पर फुटर हाइड, बाकी सब पर दिखेगा
             let footer = document.getElementById('mainFooter');
-            if(pageId === 'printportal') {
-                footer.style.display = 'none';
-            } else {
-                footer.style.display = 'block';
+            if(footer) {
+                if(pageId === 'printportal') {
+                    footer.style.display = 'none';
+                } else {
+                    footer.style.display = 'block';
+                }
             }
 
             let links = document.querySelectorAll('.nav-link');
             links.forEach(l => l.classList.remove('active-link'));
             
             window.scrollTo(0, 0);
+        }
+
+        // URL हैश (जैसे #admin) से ऑटो पेज ओपनिंग
+        window.addEventListener('load', function() {
+            let hash = window.location.hash.replace('#', '');
+            if(hash) {
+                switchPage(hash);
+            }
+        });
+
+        // कीबोर्ड शॉर्टकट: Ctrl + Shift + A दबाकर Admin Panel खोलें
+        window.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                switchPage('admin');
+            }
+        });
+
+        function handleAdminLogin() {
+            let u = document.getElementById('adminUser').value;
+            let p = document.getElementById('adminPass').value;
+            if(u === "admin" && p === "admin123") {
+                alert("एडमिन लॉगिन सफल! स्वागत है Satish Bhaiya.");
+            } else {
+                alert("गलत यूज़रनेम या पासवर्ड!");
+            }
         }
 
         function toggleMobileMenu() {
