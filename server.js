@@ -16,7 +16,7 @@ function getAdminPassword() {
             if (data && data.password) return data.password;
         } catch (e) {}
     }
-    return "Sattu@7233"; // आपका डिफ़ॉल्ट पासवर्ड यहाँ फिक्स कर दिया है
+    return "Sattu@7233"; // डिफ़ॉल्ट पासवर्ड
 }
 
 function saveAdminPassword(newPass) {
