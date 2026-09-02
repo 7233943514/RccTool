@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajput Computer Center - Passport Photo Maker</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif}.hidden{display:none!important}
+.btn{border-radius:10px;padding:.7rem 1rem;font-weight:800;transition:.2s}.btn:disabled{opacity:.5;cursor:not-allowed}
+.checker{background-image:linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.thumb{object-fit:contain;width:100%;height:100%;display:block}.card{transition:.2s}.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}.modalPanel{width:min(1200px,100%);max-height:96vh;overflow:auto;background:#fff;border-radius:20px}
+.editorCanvasWrap{background:#111827;border-radius:16px;display:block;height:520px;padding:0;overflow:hidden}
+.editorStage{width:100%;height:100%}.editorStage img{display:block;max-width:100%}
+.colorCircle{width:36px;height:36px;border-radius:50%;border:2px solid #ddd;cursor:pointer;transition:transform .15s}
+.colorCircle:hover{transform:scale(1.1)}
+.colorBtn{height:32px;border-radius:8px;border:2px solid #ddd}
+.activeColor{outline:3px solid #2563eb;outline-offset:2px}
+.layoutBtn{padding:6px 12px;border-radius:12px;font-weight:800;font-size:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;transition:.2s;text-align:center}
+.layoutBtn.active{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 4px 10px rgba(37,99,235,.2)}
+.printPage{background:#fff}.printPhoto{position:relative;background:#fff;overflow:visible}.printPhoto img{width:100%;height:100%;object-fit:cover;display:block}.printBorder{position:absolute;inset:0;border:1.2px solid #000;pointer-events:none}.cutMark{position:absolute;background:#000;z-index:3}.cutMark.h1{left:-8px;right:-8px;top:-1px;height:1px}.cutMark.h2{left:-8px;right:-8px;bottom:-1px;height:1px}.cutMark.v1{top:-8px;bottom:-8px;left:-1px;width:1px}.cutMark.v2{top:-8px;bottom:-8px;right:-1px;width:1px}
+
+/* FIXED PRINT CSS: Blank Page Issue Resolved */
+@media print {
+  @page { margin: 0; }
+  body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  /* Hide all unnecessary sections */
+  header, .no-print, main > section:not(#finalSection) { display: none !important; }
+  /* Remove styling from parent containers so printPage renders naturally */
+  #finalSection { border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; background: transparent !important; }
+  /* Hide title text and action buttons inside finalSection */
+  #finalSection > div.flex, #finalSection > div.grid.mt-4 { display: none !important; }
+  /* Strip scrolling wrapper */
+  .overflow-auto { overflow: visible !important; border: none !important; background: transparent !important; padding: 0 !important; }
+  .printPage { margin: 0 !important; box-shadow: none !important; }
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<header class="bg-white shadow sticky top-0 z-40 no-print">
+  <div class="bg-[#1e3a8a] text-white text-xs py-2"><div class="max-w-7xl mx-auto px-4 flex justify-between"><span>Smart CSC Photo Tool</span><span id="clock"></span></div></div>
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+    <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700 text-2xl"><i class="fa-solid fa-camera"></i></div>
+    <div><div class="text-xl md:text-2xl font-black text-[#1e3a8a]">RAJPUT <span class="text-orange-600">COMPUTER CENTER</span></div><div class="text-[10px] md:text-xs font-bold text-slate-500 tracking-widest">SMART PASSPORT PHOTO MAKER</div></div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 no-print">
+  <section class="rounded-3xl bg-gradient-to-br from-blue-950 via-blue-700 to-indigo-600 text-white p-6 md:p-10 mb-6 shadow-xl">
+    <span class="bg-orange-500 px-3 py-1 rounded-full text-xs font-black">PASSPORT PHOTO MAKER</span>
+    <h1 class="text-3xl md:text-5xl font-black mt-3">एक साथ कई फोटो Edit करें और Generate All करें</h1>
+    <p class="mt-2 text-blue-100">Home पर सिर्फ photo + Edit + Quantity. बाकी सारी setting Edit Photo में।</p>
+  </section>
+
+  <section id="uploadArea" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center">
+    <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+    <div class="w-16 h-16 mx-auto rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-2xl"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+    <h2 class="text-xl font-black mt-3">Multiple Photos Upload करें</h2>
+    <p class="text-slate-500 text-sm mt-1">एक बार में 1, 2, 3, 5 या जितने चाहें फोटो</p>
+    <button id="chooseBtn" class="btn bg-blue-700 text-white mt-4"><i class="fa-solid fa-images mr-2"></i> Photos चुनें</button>
+  </section>
+
+  <div id="status" class="hidden mt-4 p-3 rounded-xl text-sm font-bold"></div>
+
+  <section class="mt-6 bg-white rounded-2xl border p-4">
+    <div class="flex items-center justify-between gap-3 mb-4"><div class="text-xl font-black">Uploaded Photos</div><div id="countLabel" class="text-sm font-bold text-slate-500">0 Photos</div></div>
+    <div id="homeGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <div id="emptyMsg" class="py-10 text-center text-slate-500">अभी कोई फोटो नहीं है। ऊपर से photos upload करें।</div>
+  </section>
+
+  <section id="generateBar" class="hidden mt-6 bg-white rounded-2xl border p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+    <div><div class="font-black">Final Preview</div><div id="qtySummary" class="text-sm text-slate-500">0 copies</div></div>
+    <button id="generateAllBtn" class="btn bg-orange-600 hover:bg-orange-700 text-white"><i class="fa-solid fa-bolt mr-2"></i> Generate All Photos</button>
+  </section>
+
+  <section id="finalSection" class="hidden mt-6 bg-white rounded-2xl border p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div class="text-xl font-black">Final Preview / Print Sheet</div><div id="finalInfo" class="text-sm font-bold text-slate-500"></div></div>
+    <div class="overflow-auto rounded-xl border bg-slate-100 p-3"><div id="printPage" class="printPage mx-auto"></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+      <button id="directPrintBtn" class="btn bg-slate-900 text-white"><i class="fa-solid fa-print mr-2"></i> Direct Print</button>
+      <button id="downloadJpgBtn" class="btn bg-blue-700 text-white"><i class="fa-solid fa-file-image mr-2"></i> Download JPG</button>
+      <button id="downloadPdfBtn" class="btn bg-red-600 text-white"><i class="fa-solid fa-file-pdf mr-2"></i> Download PDF</button>
+    </div>
+  </section>
+</main>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden no-print">
+  <div class="modalPanel">
+    <div class="px-5 py-4 border-b flex items-center justify-between sticky top-0 bg-white z-20">
+      <div><div class="text-lg font-black">Edit Photo</div><div id="editFileName" class="text-xs text-slate-500"></div></div>
+      <button id="closeEditBtn" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="p-4 md:p-6 grid xl:grid-cols-[1fr_340px] gap-5">
+      <div>
+        <div class="editorCanvasWrap">
+          <div id="editorStage" class="editorStage">
+            <img id="editorImage" alt="editing photo">
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mt-2">Crop box को चारों कोनों या साइड्स से adjust करें। फोटो move करने के लिए बॉक्स के अंदर drag करें।</div>
+      </div>
+
+      <aside class="space-y-4">
+        <!-- Sheet Layout Selector -->
+        <div class="bg-slate-50 rounded-2xl p-4 border">
+          <div class="font-black mb-2 text-sm text-slate-700">Print Sheet Layout</div>
+          <div class="grid grid-cols-5 gap-1.5 bg-slate-200/70 p-1.5 rounded-2xl">
+            <button type="button" class="layoutBtn" data-layout="a4-5">A4<br><span class="text-[10px] opacity-80">(5)</span></button>
+            <button type="button" class="layoutBtn active" data-layout="a4-6">A4<br><span class="text-[10px] opacity-80">(6)</span></button>
+            <button type="button" class="layoutBtn" data-layout="4x6-6">4x6<br><span class="text-[10px] opacity-80">(6)</span></button>
+            <button type="button" class="layoutBtn" data-layout="4x6-8">4x6<br><span class="text-[10px] opacity-80">(8)</span></button>
+            <button type="button" class="layoutBtn" data-layout="one">One<br><span class="text-[10px] opacity-80">(1)</span></button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <div class="font-black mb-3">1. AI / Lighting</div>
+          <!-- 3 Buttons Row for Enhancements -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="hdEnhanceBtn" class="btn bg-purple-600 text-white text-[11px] px-1"><i class="fa-solid fa-gem mr-1"></i> HD Photo</button>
+            <button id="autoBrightnessBtn" class="btn bg-amber-500 text-white text-[11px] px-1"><i class="fa-solid fa-sun mr-1"></i> Auto Bright</button>
+            <button id="bgRemoveBtn" class="btn bg-blue-700 text-white text-[11px] px-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Remove</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-3">
+            <label class="text-xs font-bold">Brightness<input id="brightness" type="range" min="70" max="140" value="100" class="w-full"></label>
+            <label class="text-xs font-bold">Contrast<input id="contrast" type="range" min="70" max="140" value="100" class="w-full"></label>
+            <label class="text-xs font-bold">Saturation<input id="saturation" type="range" min="0" max="160" value="100" class="w-full"></label>
+            <label class="text-xs font-bold">Zoom<input id="zoom" type="range" min="1" max="3" step=".01" value="1" class="w-full"></label>
+          </div>
+          <label class="flex items-center gap-2 text-sm font-bold mt-3"><input id="autoFace" type="checkbox" checked> Auto Face Position</label>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <div class="font-black mb-3">2. Background Style & Color</div>
+          <div class="text-[11px] font-bold text-slate-500 mb-2">Studio Gradients & Dual-tone:</div>
+          <div class="flex items-center justify-between gap-1 mb-3">
+            <button type="button" class="colorCircle" data-bg="linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%)" style="background: linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%)" title="Studio Blue Gradient"></button>
+            <button type="button" class="colorCircle" data-bg="linear-gradient(180deg, #f87171 0%, #b91c1c 100%)" style="background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%)" title="Studio Red Gradient"></button>
+            <button type="button" class="colorCircle" data-bg="linear-gradient(180deg, #4ade80 0%, #15803d 100%)" style="background: linear-gradient(180deg, #4ade80 0%, #15803d 100%)" title="Studio Green Gradient"></button>
+            <button type="button" class="colorCircle" data-bg="linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)" style="background: linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)" title="Studio Purple Gradient"></button>
+            <button type="button" class="colorCircle" data-bg="linear-gradient(180deg, #fb923c 0%, #c2410c 100%)" style="background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%)" title="Studio Orange Gradient"></button>
+            <button type="button" class="colorCircle" data-bg="linear-gradient(90deg, #1d4ed8 0%, #1d4ed8 50%, #38bdf8 50%, #38bdf8 100%)" style="background: linear-gradient(90deg, #1d4ed8 0%, #1d4ed8 50%, #38bdf8 50%, #38bdf8 100%)" title="Dual Tone Split Blue"></button>
+          </div>
+
+          <div class="text-[11px] font-bold text-slate-500 mb-2">Solid Colors:</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button class="colorBtn bg-white" data-bg="#ffffff" title="White"></button>
+            <button class="colorBtn bg-blue-600" data-bg="#2563eb" title="Blue"></button>
+            <button class="colorBtn bg-red-600" data-bg="#dc2626" title="Red"></button>
+            <button class="colorBtn bg-green-600" data-bg="#16a34a" title="Green"></button>
+          </div>
+          <div class="mt-2 flex items-center gap-2"><span class="text-xs font-bold">Custom</span><input id="customBg" type="color" value="#ffffff" class="h-9 w-full cursor-pointer"></div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <div class="font-black mb-3">3. Layout / Size</div>
+          <select id="sizeSelect" class="w-full border rounded-xl p-3 mb-2">
+            <option value="35x45">India Passport / Visa — 35×45 mm</option>
+            <option value="25x35">25×35 mm</option>
+            <option value="30x40">30×40 mm</option>
+            <option value="50x50">OCI / 2×2 inch — 50×50 mm</option>
+            <option value="51x51">USA — 51×51 mm</option>
+            <option value="35x45">UK / EU — 35×45 mm</option>
+            <option value="custom">Custom Size</option>
+          </select>
+          <div id="customSizeBox" class="grid grid-cols-2 gap-2 hidden"><input id="customW" type="number" min="5" value="35" class="border rounded-lg p-2"><input id="customH" type="number" min="5" value="45" class="border rounded-lg p-2"></div>
+          <label class="flex items-center gap-2 text-sm font-bold mt-3"><input id="showCutting" type="checkbox" checked> Show Cutting Lines</label>
+          <label class="flex items-center gap-2 text-sm font-bold mt-2"><input id="showBorder" type="checkbox" checked> Black Border</label>
+        </div>
+
+        <button id="savePhotoBtn" class="btn bg-green-600 hover:bg-green-700 text-white w-full"><i class="fa-solid fa-check mr-2"></i> Save Photo</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+const state={photos:[],editingId:null,sheetLayout:'a4-6'};
+const $=id=>document.getElementById(id);
+function status(msg,type='info'){const e=$('status');e.className='mt-4 p-3 rounded-xl text-sm font-bold '+(type==='error'?'bg-red-50 text-red-700':type==='ok'?'bg-green-50 text-green-700':'bg-blue-50 text-blue-700');e.textContent=msg;e.classList.remove('hidden');}
+function clock(){ $('clock').textContent=new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); } setInterval(clock,1000);clock();
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function getSize(){const s=$('sizeSelect').value;if(s==='custom')return [Number($('customW').value)||35,Number($('customH').value)||45];return s.split('x').map(Number)}
+function sizeRatio(){const [w,h]=getSize();return w/h;}
+function currentPhoto(){return state.photos.find(p=>p.id===state.editingId)}
+function photoCount(){return state.photos.reduce((n,p)=>n+p.quantity,0)}
+
+$('chooseBtn').onclick=()=>$('fileInput').click();
+$('uploadArea').addEventListener('dragover',e=>{e.preventDefault();$('uploadArea').classList.add('bg-blue-50')});
+$('uploadArea').addEventListener('dragleave',()=>$('uploadArea').classList.remove('bg-blue-50'));
+$('uploadArea').addEventListener('drop',async e=>{e.preventDefault();$('uploadArea').classList.remove('bg-blue-50');await addFiles([...e.dataTransfer.files])});
+$('fileInput').onchange=async e=>{await addFiles([...e.target.files]);e.target.value=''};
+
+async function addFiles(files){
+  const imgs=files.filter(f=>f.type.startsWith('image/'));
+  if(!imgs.length)return status('केवल JPG/PNG photos चुनें','error');
+  for(const file of imgs){
+    const data=await fileToDataURL(file);
+    state.photos.push({
+      id:crypto.randomUUID(),fileName:file.name,
+      src:data,quantity:1,
+      zoom:1,bright:100,contrast:100,sat:100,
+      bg:'#ffffff',size:'35x45',showCut:true,showBorder:true,
+      hd:false
+    });
+  }
+  renderHome();
+  status(`${imgs.length} फोटो upload हो गईं।`,'ok');
+}
+
+function renderHome(){
+ $('emptyMsg').style.display=state.photos.length?'none':'block';
+ $('generateBar').classList.toggle('hidden',!state.photos.length);
+ $('countLabel').textContent=state.photos.length+' Photos';
+ $('qtySummary').textContent=photoCount()+' copies selected';
+ const grid=$('homeGrid');grid.innerHTML='';
+ state.photos.forEach(p=>{
+  const card=document.createElement('div');
+  card.className='card bg-white border rounded-2xl overflow-hidden';
+  card.innerHTML=`
+    <div class="checker h-56" style="background:${p.bg}">
+      <img class="thumb" style="filter:brightness(${p.bright/100}) contrast(${p.contrast/100}) saturate(${p.sat/100}); transform:scale(${p.zoom})" src="${p.src}" alt="photo">
+    </div>
+    <div class="p-3">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="text-xs font-bold truncate">${p.fileName}</div>
+        <div class="flex gap-1">
+          <button class="editBtn btn bg-blue-700 text-white text-xs py-1 px-2" title="Edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="delBtn btn bg-red-100 text-red-600 hover:bg-red-600 hover:text-white text-xs py-1 px-2" title="Delete"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between"><span class="font-black text-sm">Qty</span>
+        <div class="flex border rounded-xl overflow-hidden"><button class="minus px-3 py-1 bg-slate-100 hover:bg-slate-200">−</button><input class="qty w-10 text-center font-black outline-none" type="number" min="1" max="50" value="${p.quantity}"><button class="plus px-3 py-1 bg-slate-100 hover:bg-slate-200">+</button></div>
+      </div>
+    </div>`;
+  card.querySelector('.editBtn').onclick=()=>openEditor(p.id);
+  card.querySelector('.delBtn').onclick=()=>{state.photos=state.photos.filter(x=>x.id!==p.id);renderHome();};
+  card.querySelector('.minus').onclick=()=>{p.quantity=Math.max(1,p.quantity-1);renderHome()};
+  card.querySelector('.plus').onclick=()=>{p.quantity=Math.min(50,p.quantity+1);renderHome()};
+  card.querySelector('.qty').oninput=e=>{p.quantity=Math.max(1,Math.min(50,Number(e.target.value)||1));renderHome()};
+  grid.appendChild(card);
+ });
+}
+
+function openEditor(id){
+  state.editingId=id;
+  const p=currentPhoto();
+  $('editFileName').textContent=p.fileName;
+  $('editModal').classList.remove('hidden');
+
+  $('sizeSelect').value=p.size;
+  $('customSizeBox').classList.toggle('hidden',p.size!=='custom');
+  $('brightness').value=p.bright;
+  $('contrast').value=p.contrast;
+  $('saturation').value=p.sat;
+  $('zoom').value=p.zoom;
+  $('showCutting').checked=p.showCut;
+  $('showBorder').checked=p.showBorder;
+
+  $('hdEnhanceBtn').innerHTML = p.hd ? '<i class="fa-solid fa-check mr-1"></i> HD Applied' : '<i class="fa-solid fa-gem mr-1"></i> HD Photo';
+  
+  document.querySelectorAll('.layoutBtn').forEach(b => {
+    b.classList.toggle('active', b.dataset.layout === state.sheetLayout);
+  });
+
+  const img = $('editorImage');
+  img.src = p.src;
+
+  if(window.cropper) window.cropper.destroy();
+  window.cropper = new Cropper(img, {
+    aspectRatio: sizeRatio(),
+    viewMode: 1,
+    dragMode: 'move',
+    background: false,
+    ready: function () {
+      updateBgStyle(p.bg);
+      applyFilterOnly();
+    }
+  });
+}
+
+function closeEditor(){state.editingId=null;$('editModal').classList.add('hidden');if(window.cropper) window.cropper.destroy();}
+$('closeEditBtn').onclick=closeEditor;
+
+function applyFilterOnly(){
+  const b=Number($('brightness').value)/100;
+  const c=Number($('contrast').value)/100;
+  const s=Number($('saturation').value)/100;
+  document.querySelectorAll('.cropper-container img').forEach(img => {
+    img.style.filter = `brightness(${b}) contrast(${c}) saturate(${s})`;
+  });
+}
+['brightness','contrast','saturation'].forEach(id=>$(id).oninput=applyFilterOnly);
+$('zoom').oninput = applyFilterOnly;
+
+function updateBgStyle(bgValue){
+  const p = currentPhoto();
+  if(p) p.bg = bgValue;
+  if(bgValue.startsWith('#')) $('customBg').value = bgValue;
+  const viewBox = document.querySelector('.cropper-view-box');
+  if(viewBox) viewBox.style.background = bgValue;
+}
+document.querySelectorAll('.colorCircle, .colorBtn').forEach(b=>b.onclick=()=>updateBgStyle(b.dataset.bg));
+$('customBg').oninput=e=>updateBgStyle(e.target.value);
+
+document.querySelectorAll('.layoutBtn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.layoutBtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.sheetLayout = btn.dataset.layout;
+  };
+});
+
+$('sizeSelect').onchange=()=>{
+  const p=currentPhoto();
+  if(p) {
+    p.size=$('sizeSelect').value;
+    $('customSizeBox').classList.toggle('hidden',p.size!=='custom');
+    if(window.cropper) window.cropper.setAspectRatio(sizeRatio());
+  }
+};
+['customW','customH'].forEach(id=>$(id).oninput=()=>{
+   if($('sizeSelect').value==='custom' && window.cropper) window.cropper.setAspectRatio(sizeRatio());
+});
+
+$('hdEnhanceBtn').onclick=()=>{
+  const p = currentPhoto();
+  if(!p) return;
+  p.hd = true;
+  $('brightness').value = 105;
+  $('contrast').value = 112;
+  $('saturation').value = 108;
+  applyFilterOnly();
+  $('hdEnhanceBtn').innerHTML = '<i class="fa-solid fa-check mr-1"></i> HD Applied';
+  status('Photo HD Quality के लिए सेट हो गई है! सेव करने पर Full HD में रेंडर होगी।', 'ok');
+};
+
+$('autoBrightnessBtn').onclick=()=>{ $('brightness').value=106;$('contrast').value=103;$('saturation').value=102;applyFilterOnly();status('Auto Brightness applied','ok')};
+$('autoFace').onchange=()=>{if($('autoFace').checked && window.cropper) window.cropper.reset();};
+
+// Remove BG API Integration
+$('bgRemoveBtn').onclick = async () => {
+  const p = currentPhoto();
+  if(!p || !window.cropper) return;
+  const baseImg = window.cropper.url;
+  const base64Data = baseImg.includes(',') ? baseImg.split(',')[1] : baseImg;
+
+  status('Background हटाया जा रहा है, कृपया प्रतीक्षा करें...', 'info');
+  const btn = $('bgRemoveBtn');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Removing...';
+  btn.disabled = true;
+
+  try {
+      const res = await fetch('https://api.remove.bg/v1.0/removebg', {
+          method: 'POST',
+          headers: {
+              'X-Api-Key': 'B9PkikBad37nTSkBPxs5wXFB',
+              'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+              image_file_b64: base64Data,
+              size: 'auto'
+          })
+      });
+
+      if(!res.ok) throw new Error(await res.text());
+
+      const blob = await res.blob();
+      const reader = new FileReader();
+      reader.onloadend = () => {
+          window.cropper.replace(reader.result);
+          status('Background हट गया! अब मनपसंद Color सेलेक्ट करें।', 'ok');
+          btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Remove';
+          btn.disabled = false;
+          setTimeout(() => updateBgStyle(p.bg || '#ffffff'), 150);
+      };
+      reader.readAsDataURL(blob);
+  } catch(e) {
+      status('Error: Background remove नहीं हो पाया। API/Net चेक करें।', 'error');
+      btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Remove';
+      btn.disabled = false;
+  }
+};
+
+$('savePhotoBtn').onclick=()=>{
+  const p = currentPhoto();
+  if(!p || !window.cropper) return;
+  
+  const cropData = window.cropper.getImageData();
+  let exportScale = 1;
+  if(p.hd || cropData.naturalWidth < 800){
+    exportScale = Math.max(3, 1600 / cropData.naturalWidth); 
+  } else {
+    exportScale = 1.5;
+  }
+  
+  const canvas = window.cropper.getCroppedCanvas({
+    width: cropData.naturalWidth * exportScale,
+    height: cropData.naturalHeight * exportScale,
+    imageSmoothingEnabled: true,
+    imageSmoothingQuality: 'high'
+  });
+  
+  p.src = canvas.toDataURL('image/png', 1.0);
+  p.bright = Number($('brightness').value);
+  p.contrast = Number($('contrast').value);
+  p.sat = Number($('saturation').value);
+  p.zoom = Number($('zoom').value);
+  p.size = $('sizeSelect').value;
+  p.showCut = $('showCutting').checked;
+  p.showBorder = $('showBorder').checked;
+  renderHome();
+  closeEditor();
+  status('Photo settings save हो गईं!', 'ok');
+};
+
+$('generateAllBtn').onclick=()=>{if(!state.photos.length)return;buildFinal()};
+
+function buildFinal(){
+ const base=state.photos[0]||null;if(!base)return;
+ const finalSection=$('finalSection');finalSection.classList.remove('hidden');
+ 
+ let pageW=210, pageH=297, cols=6, rows=6, margin=5, gap=2;
+ const layout = state.sheetLayout || 'a4-6';
+
+ if(layout === 'a4-5'){ pageW=210; pageH=297; cols=5; rows=6; gap=2; margin=5; }
+ else if(layout === 'a4-6'){ pageW=210; pageH=297; cols=6; rows=6; gap=2; margin=5; }
+ else if(layout === '4x6-6'){ pageW=101.6; pageH=152.4; cols=2; rows=3; margin=4; gap=2; }
+ else if(layout === '4x6-8'){ pageW=152.4; pageH=101.6; cols=4; rows=2; margin=4; gap=2; }
+ else if(layout === 'one'){ pageW=100; pageH=120; cols=1; rows=1; margin=10; gap=0; }
+
+ const items=[];state.photos.forEach(p=>{for(let i=0;i<p.quantity;i++)items.push(p)});
+ const firstSize=state.photos[0].size==='custom'?getSizeFromP(state.photos[0]):state.photos[0].size.split('x').map(Number);
+ let [pw,ph]=firstSize;
+
+ if(layout === 'one'){ pw = 70; ph = 90; }
+
+ // --- AUTO-FIT LOGIC (Prevents Photo Overflow) ---
+ let availW = pageW - (margin * 2);
+ let reqW = (pw * cols) + (gap * (cols - 1));
+ if(reqW > availW) {
+     let scale = availW / reqW;
+     pw = pw * scale;
+     ph = ph * scale;
+ }
+ 
+ let availH = pageH - (margin * 2);
+ let reqH = (ph * rows) + (gap * (rows - 1));
+ if(reqH > availH) {
+     let scale = availH / reqH;
+     pw = pw * scale;
+     ph = ph * scale;
+ }
+ // ----------------------------------------------------
+
+ const cap=cols*rows;const page=$('printPage');page.innerHTML='';
+ page.style.width=pageW+'mm';page.style.minHeight=pageH+'mm';page.style.padding=margin+'mm';
+ page.style.display='grid';page.style.gridTemplateColumns=`repeat(${cols},${pw}mm)`;page.style.gridAutoRows=ph+'mm';
+ page.style.gap=gap+'mm';page.style.justifyContent='center';page.style.alignContent='start';
+
+ items.slice(0,cap).forEach(p=>{
+  const cell=document.createElement('div');
+  cell.className='printPhoto';
+  cell.style.width=pw+'mm';cell.style.height=ph+'mm';
+  cell.style.background=p.bg||'#ffffff';
+  const img=document.createElement('img');
+  img.src=p.src;
+  img.style.filter=`brightness(${p.bright/100}) contrast(${p.contrast/100}) saturate(${p.sat/100})`;
+  img.style.transform=`scale(${p.zoom})`;
+  cell.appendChild(img);
+  if(p.showBorder){const b=document.createElement('div');b.className='printBorder';cell.appendChild(b)}
+  if(p.showCut){['h1','h2','v1','v2'].forEach(c=>{const m=document.createElement('div');m.className='cutMark '+c;cell.appendChild(m)})}
+  page.appendChild(cell)
+ });
+ $('finalInfo').textContent=`Layout: ${layout.toUpperCase()} • ${items.length} copies • ${cap} sheet capacity`;
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+function getSizeFromP(p){if(p.size==='custom')return [Number($('customW').value)||35,Number($('customH').value)||45];return p.size.split('x').map(Number)}
+async function waitImgs(root){const imgs=[...root.querySelectorAll('img')];await Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r;setTimeout(r,5000)})))}
+
+// Print handler
+$('directPrintBtn').onclick=async()=>{
+  await waitImgs($('printPage'));
+  window.print();
+};
+
+$('downloadJpgBtn').onclick=async()=>{await waitImgs($('printPage'));const c=await html2canvas($('printPage'),{backgroundColor:'#fff',scale:3,useCORS:true});const a=document.createElement('a');a.download='Rajput-Computer-Center-Print-Sheet.jpg';a.href=c.toDataURL('image/jpeg',.98);a.click()};
+$('downloadPdfBtn').onclick=async()=>{
+  await waitImgs($('printPage'));
+  const c=await html2canvas($('printPage'),{backgroundColor:'#fff',scale:3,useCORS:true});
+  const {jsPDF}=window.jspdf;
+  const layout = state.sheetLayout || 'a4-6';
+  let orient = 'p', fmt = 'a4';
+  if(layout.startsWith('4x6')){
+    fmt = layout === '4x6-8' ? [152.4, 101.6] : [101.6, 152.4];
+    orient = layout === '4x6-8' ? 'l' : 'p';
+  }
+  const pdf=new jsPDF({unit:'mm',format:fmt,orientation:orient});
+  pdf.addImage(c.toDataURL('image/jpeg',.98),'JPEG',0,0,pdf.internal.pageSize.getWidth(),pdf.internal.pageSize.getHeight());
+  pdf.save('Rajput-Computer-Center-Print-Sheet.pdf');
+};
+renderHome();
+</script>
+</body>
+</html>
